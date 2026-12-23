@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]      # when to run
+
+jobs:
+  check:
+    runs-on: ubuntu-latest    # a fresh computer from GitHub
+    steps:
+      - uses: actions/checkout@v6     # download your code
+      - uses: actions/setup-node@v6   # install Node.js
+        with:
+          node-version: 24
+      - run: npm ci           # install packages
+      - run: npm run lint     # inspector 1
+      - run: npm test         # inspector 2
